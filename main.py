@@ -1,6 +1,6 @@
 import os,json
 from statistics import*
-I,O=[os.getenv('MAKEFUN_'+x.upper()+'_DIR','/'+x)for x in('input','output')]
+I,O=[os.getenv('MAKEFUN_'+x.upper()+'_DIR','/'+x)for x in['input','output']]
 for f in os.listdir(I):
  d=json.load(open(I+'/'+f));t,v=d['timestamps'],d['values']
  L='insufficient_data';o=None;J=-1
@@ -17,7 +17,7 @@ for f in os.listdir(I):
     if q>b or(W[i]>g and sorted(V[i*4:i*4+8])[1]>g):J=j;break
   j=n
   while j>0 and V[j-1]>b:j-=1
-  if J>=0:j=J
+  if J+1:j=J
   m=sum(T[j-1:j+1])/2
   if 1<n-j<6 and T[-1]-m<7:L='insufficient_data';J=-1
   elif J<0:L='no_change'
